@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>All Records</h2>
+
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Index</th>
+                    {% for column in records[0].to_dict().keys() %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ loop.index0 }}</td>
+
+                    {% for value in record.to_dict().values() %}
+                        <td>{{ value }}</td>
+                    {% endfor %}
+
+                    <td class="actions">
+                        <a href="{{ url_for('record_detail', index=loop.index0) }}">View</a>
+                        <a href="{{ url_for('edit', index=loop.index0) }}">Edit</a>
+
+                        <form method="post" action="{{ url_for('delete', index=loop.index0) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Delete this record?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No records available.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome</h2>
+    <p>
+        This application keeps the earlier MVC CRUD features and adds a vertical
+        bar chart feature for Project 4. You can reload the dataset, manage records,
+        save the current records to a new CSV file, and open the chart page.
+    </p>
+
+    <div class="button-group">
+        <form class="inline-form" method="post" action="{{ url_for('reload_data') }}">
+            <button type="submit">Reload Dataset</button>
+        </form>
+
+        <form class="inline-form" method="post" action="{{ url_for('save') }}">
+            <button type="submit">Save to UUID CSV</button>
+        </form>
+
+        <a class="btn-link" href="{{ url_for('records') }}">View Records</a>
+        <a class="btn-link" href="{{ url_for('chart') }}">Open Chart</a>
+    </div>
+
+    <p><strong>Total records:</strong> {{ records|length }}</p>
+</div>
+{% endblock %}

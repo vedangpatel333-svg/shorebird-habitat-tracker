@@ -1,0 +1,33 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Record Details</h2>
+
+    <table>
+        <tr>
+            <th>Index</th>
+            <td>{{ index }}</td>
+        </tr>
+
+        {% for key, value in record.to_dict().items() %}
+        <tr>
+            <th>{{ key }}</th>
+            <td>{{ value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="button-group">
+        <a class="btn-link" href="{{ url_for('edit', index=index) }}">Edit</a>
+
+        <form class="inline-form" method="post" action="{{ url_for('delete', index=index) }}">
+            <button type="submit" onclick="return confirm('Delete this record?');">Delete</button>
+        </form>
+
+        <a class="btn-link" href="{{ url_for('records') }}">Back</a>
+    </div>
+</div>
+{% endblock %}
